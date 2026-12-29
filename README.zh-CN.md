@@ -2,16 +2,18 @@
 
 [English](README.md) | **简体中文**
 
-[![Build](https://img.shields.io/github/actions/workflow/status/ZingerLittleBee/next-socks5/build.yml?style=for-the-badge&cacheSeconds=3600)](https://github.com/ZingerLittleBee/next-socks5/actions/workflows/build.yml)
-[![Release](https://img.shields.io/github/v/release/ZingerLittleBee/next-socks5?style=for-the-badge&cacheSeconds=3600)](https://github.com/ZingerLittleBee/next-socks5/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/ZingerLittleBee/next-socks5/total?style=for-the-badge&cacheSeconds=3600)](https://github.com/ZingerLittleBee/next-socks5/releases)
-[![Container](https://img.shields.io/badge/ghcr.io-next--socks5-2496ED?logo=docker&logoColor=white&style=for-the-badge)](https://github.com/ZingerLittleBee/next-socks5/pkgs/container/next-socks5)
-[![License](https://img.shields.io/github/license/ZingerLittleBee/next-socks5?style=for-the-badge&cacheSeconds=3600)](LICENSE)
+[![Build](https://img.shields.io/github/actions/workflow/status/xxsisis/next-socks5/build.yml?style=for-the-badge&cacheSeconds=3600)](https://github.com/xxsisis/next-socks5/actions/workflows/build.yml)
+[![Release](https://img.shields.io/github/v/release/xxsisis/next-socks5?style=for-the-badge&cacheSeconds=3600)](https://github.com/xxsisis/next-socks5/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/xxsisis/next-socks5/total?style=for-the-badge&cacheSeconds=3600)](https://github.com/xxsisis/next-socks5/releases)
+[![Container](https://img.shields.io/badge/ghcr.io-xxsisis%2Fnext--socks5-2496ED?logo=docker&logoColor=white&style=for-the-badge)](https://github.com/xxsisis/next-socks5/pkgs/container/next-socks5)
+[![License](https://img.shields.io/github/license/xxsisis/next-socks5?style=for-the-badge&cacheSeconds=3600)](LICENSE)
 [![Built with Rust](https://img.shields.io/badge/built_with-Rust-000000?logo=rust&logoColor=white&style=for-the-badge)](https://www.rust-lang.org)
 
 一个用 Rust 编写的轻量、可扩展的 **SOCKS5 服务器**(RFC 1928 + RFC 1929),内置
 实时终端仪表盘,并提供适合容器的无界面(headless)模式。协议为手写实现,依赖
 刻意保持精简。
+
+本仓库派生自 [ZingerLittleBee/next-socks5](https://github.com/ZingerLittleBee/next-socks5)。
 
 ![next-socks5 仪表盘](snapshot.gif)
 
@@ -46,14 +48,16 @@
 
 ### 方式一 —— 一行命令安装器(推荐)
 
-安装器会自动在 **binary** 与 **docker** 之间选择,生成凭证与空闲端口,并启动服务。
+安装器默认使用 **binary** 模式，可通过 `--method docker` 改用 Docker。默认会生成登录凭证、选择一个空闲端口并尝试启动服务。
+
+> 二进制安装会从[本仓库的 Releases](https://github.com/xxsisis/next-socks5/releases/latest) 下载对应架构的 Linux 安装包。
 
 ```bash
 # 二进制安装,启用认证(自动生成用户名/密码),随机端口:
-curl -fsSL https://raw.githubusercontent.com/ZingerLittleBee/next-socks5/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/xxsisis/next-socks5/refs/heads/main/install.sh | sh
 
 # 带参数(注意用 -s -- 把参数透传给 curl | sh):
-curl -fsSL https://raw.githubusercontent.com/ZingerLittleBee/next-socks5/main/install.sh \
+curl -fsSL https://raw.githubusercontent.com/xxsisis/next-socks5/refs/heads/main/install.sh \
   | sh -s -- --port 1080
 ```
 
@@ -84,7 +88,7 @@ curl -fsSL https://raw.githubusercontent.com/ZingerLittleBee/next-socks5/main/in
 ./install.sh --port 1080 --udp-port-range 40000-40100 --udp-advertise socks.example.com
 
 # 固定某个发布版本,而非 `latest`
-./install.sh --version v0.2.0 --port 1080
+./install.sh --version v0.7.1 --port 1080
 
 # 只安装二进制 + 配置 —— 不创建/启动服务
 ./install.sh --no-service --port 1080            # 等价于:NO_SERVICE=1 ./install.sh --port 1080
@@ -115,12 +119,14 @@ curl -fsSL https://raw.githubusercontent.com/ZingerLittleBee/next-socks5/main/in
 
 ### 方式二 —— Docker
 
+> Docker 安装需要先发布 `ghcr.io/xxsisis/next-socks5` 镜像。如果要让其他人直接拉取，请确认镜像已公开。
+
 最快方式 —— 让安装器生成 `docker-compose.yml` + `config.toml` 并替你启动容器
 (host 网络;带 `--auth` 且不给 `--user` / `--pass` 时,凭证会自动生成并在结尾
 打印):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/ZingerLittleBee/next-socks5/main/install.sh \
+curl -fsSL https://raw.githubusercontent.com/xxsisis/next-socks5/refs/heads/main/install.sh \
   | sh -s -- --method docker --auth --port 1080
 ```
 
@@ -130,7 +136,7 @@ curl -fsSL https://raw.githubusercontent.com/ZingerLittleBee/next-socks5/main/in
 ```bash
 # 无认证,host 网络(UDP ASSOCIATE 可用),监听 1080:
 docker run -d --name next-socks5 --network host \
-  ghcr.io/zingerlittlebee/next-socks5:latest --listen 0.0.0.0:1080
+  ghcr.io/xxsisis/next-socks5:latest --listen 0.0.0.0:1080
 ```
 
 使用配置文件(用于认证):
@@ -138,7 +144,7 @@ docker run -d --name next-socks5 --network host \
 ```bash
 docker run -d --name next-socks5 --network host \
   -v "$PWD/config.toml:/etc/next-socks5/config.toml:ro" \
-  ghcr.io/zingerlittlebee/next-socks5:latest --config /etc/next-socks5/config.toml
+  ghcr.io/xxsisis/next-socks5:latest --config /etc/next-socks5/config.toml
 ```
 
 或使用 Compose(`docker-compose.yml`):
@@ -146,7 +152,7 @@ docker run -d --name next-socks5 --network host \
 ```yaml
 services:
   next-socks5:
-    image: ghcr.io/zingerlittlebee/next-socks5:latest
+    image: ghcr.io/xxsisis/next-socks5:latest
     container_name: next-socks5
     restart: unless-stopped
     network_mode: host
@@ -168,12 +174,12 @@ docker compose up -d
 
 ### 方式三 —— 预编译二进制
 
-从 [Releases](https://github.com/ZingerLittleBee/next-socks5/releases) 页面下载静态
+从 [Releases](https://github.com/xxsisis/next-socks5/releases) 页面下载静态
 musl 构建:
 
 ```bash
 curl -fL -o next-socks5.tar.gz \
-  https://github.com/ZingerLittleBee/next-socks5/releases/latest/download/next-socks5-x86_64-unknown-linux-musl.tar.gz
+  https://github.com/xxsisis/next-socks5/releases/latest/download/next-socks5-x86_64-unknown-linux-musl.tar.gz
 tar xzf next-socks5.tar.gz
 ./next-socks5-x86_64-unknown-linux-musl/next-socks5 serve --no-tui --listen 0.0.0.0:1080
 ```
@@ -185,7 +191,7 @@ tar xzf next-socks5.tar.gz
 需要较新的 stable Rust 工具链。
 
 ```bash
-git clone https://github.com/ZingerLittleBee/next-socks5
+git clone https://github.com/xxsisis/next-socks5
 cd next-socks5
 cargo build --release
 ./target/release/next-socks5 serve            # TUI 仪表盘
@@ -198,7 +204,7 @@ cargo build --release --no-default-features
 或直接从 git 安装:
 
 ```bash
-cargo install --git https://github.com/ZingerLittleBee/next-socks5
+cargo install --git https://github.com/xxsisis/next-socks5
 ```
 
 ## 配置
