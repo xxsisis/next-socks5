@@ -2,16 +2,18 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-[![Build](https://img.shields.io/github/actions/workflow/status/ZingerLittleBee/next-socks5/build.yml?style=for-the-badge&cacheSeconds=3600)](https://github.com/ZingerLittleBee/next-socks5/actions/workflows/build.yml)
-[![Release](https://img.shields.io/github/v/release/ZingerLittleBee/next-socks5?style=for-the-badge&cacheSeconds=3600)](https://github.com/ZingerLittleBee/next-socks5/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/ZingerLittleBee/next-socks5/total?style=for-the-badge&cacheSeconds=3600)](https://github.com/ZingerLittleBee/next-socks5/releases)
-[![Container](https://img.shields.io/badge/ghcr.io-next--socks5-2496ED?logo=docker&logoColor=white&style=for-the-badge)](https://github.com/ZingerLittleBee/next-socks5/pkgs/container/next-socks5)
-[![License](https://img.shields.io/github/license/ZingerLittleBee/next-socks5?style=for-the-badge&cacheSeconds=3600)](LICENSE)
+[![Build](https://img.shields.io/github/actions/workflow/status/xxsisis/next-socks5/build.yml?style=for-the-badge&cacheSeconds=3600)](https://github.com/xxsisis/next-socks5/actions/workflows/build.yml)
+[![Release](https://img.shields.io/github/v/release/xxsisis/next-socks5?style=for-the-badge&cacheSeconds=3600)](https://github.com/xxsisis/next-socks5/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/xxsisis/next-socks5/total?style=for-the-badge&cacheSeconds=3600)](https://github.com/xxsisis/next-socks5/releases)
+[![Container](https://img.shields.io/badge/ghcr.io-xxsisis%2Fnext--socks5-2496ED?logo=docker&logoColor=white&style=for-the-badge)](https://github.com/xxsisis/next-socks5/pkgs/container/next-socks5)
+[![License](https://img.shields.io/github/license/xxsisis/next-socks5?style=for-the-badge&cacheSeconds=3600)](LICENSE)
 [![Built with Rust](https://img.shields.io/badge/built_with-Rust-000000?logo=rust&logoColor=white&style=for-the-badge)](https://www.rust-lang.org)
 
 A lightweight, scalable **SOCKS5 server** written in Rust (RFC 1928 + RFC 1929),
 with a live terminal dashboard and a headless mode for containers. The protocol
 is hand-written; the dependency footprint is kept deliberately small.
+
+This repository is a fork of [ZingerLittleBee/next-socks5](https://github.com/ZingerLittleBee/next-socks5).
 
 ![next-socks5 dashboard](snapshot.gif)
 
@@ -48,6 +50,8 @@ is hand-written; the dependency footprint is kept deliberately small.
 
 ## Installation
 
+> Installing a prebuilt binary requires a published [release](https://github.com/xxsisis/next-socks5/releases) with an archive for your architecture. If no release is available yet, see [Build from source](#option-4--build-from-source).
+
 ### Option 1 — One-line installer (recommended)
 
 The installer picks **binary** or **docker**, generates credentials and a free
@@ -55,10 +59,10 @@ port automatically, and starts the service.
 
 ```bash
 # Binary install, auth enabled with auto-generated user/password, random port:
-curl -fsSL https://raw.githubusercontent.com/ZingerLittleBee/next-socks5/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/xxsisis/next-socks5/main/install.sh | sh
 
 # With options (note the `-s --` to pass args through curl | sh):
-curl -fsSL https://raw.githubusercontent.com/ZingerLittleBee/next-socks5/main/install.sh \
+curl -fsSL https://raw.githubusercontent.com/xxsisis/next-socks5/main/install.sh \
   | sh -s -- --port 1080
 ```
 
@@ -89,8 +93,8 @@ URL and a `curl` test command.
 # UDP relay behind NAT/Docker: pin the relay port range and advertise a DDNS name
 ./install.sh --port 1080 --udp-port-range 40000-40100 --udp-advertise socks.example.com
 
-# Pin a specific release instead of `latest`
-./install.sh --version v0.2.0 --port 1080
+# Replace v1.2.3 with a tag published in this fork
+./install.sh --version v1.2.3 --port 1080
 
 # Install the binary + config only — do NOT create or start a service
 ./install.sh --no-service --port 1080            # same as: NO_SERVICE=1 ./install.sh --port 1080
@@ -122,12 +126,14 @@ URL and a `curl` test command.
 
 ### Option 2 — Docker
 
+> These examples use the fork's [container image](https://github.com/xxsisis/next-socks5/pkgs/container/next-socks5) once it has been published and is publicly accessible. To use that image with the installer, set its `IMAGE` variable to `ghcr.io/xxsisis/next-socks5`.
+
 Fastest — let the installer generate `docker-compose.yml` + `config.toml` and
 start the container for you (host networking; with `--auth` and no `--user` /
 `--pass`, credentials are auto-generated and printed at the end):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/ZingerLittleBee/next-socks5/main/install.sh \
+curl -fsSL https://raw.githubusercontent.com/xxsisis/next-socks5/main/install.sh \
   | sh -s -- --method docker --auth --port 1080
 ```
 
@@ -137,7 +143,7 @@ runs `docker compose up -d`. To wire it up manually instead:
 ```bash
 # No-auth, host networking (UDP ASSOCIATE works), listening on 1080:
 docker run -d --name next-socks5 --network host \
-  ghcr.io/zingerlittlebee/next-socks5:latest --listen 0.0.0.0:1080
+  ghcr.io/xxsisis/next-socks5:latest --listen 0.0.0.0:1080
 ```
 
 With a config file (for auth):
@@ -145,7 +151,7 @@ With a config file (for auth):
 ```bash
 docker run -d --name next-socks5 --network host \
   -v "$PWD/config.toml:/etc/next-socks5/config.toml:ro" \
-  ghcr.io/zingerlittlebee/next-socks5:latest --config /etc/next-socks5/config.toml
+  ghcr.io/xxsisis/next-socks5:latest --config /etc/next-socks5/config.toml
 ```
 
 Or with Compose (`docker-compose.yml`):
@@ -153,7 +159,7 @@ Or with Compose (`docker-compose.yml`):
 ```yaml
 services:
   next-socks5:
-    image: ghcr.io/zingerlittlebee/next-socks5:latest
+    image: ghcr.io/xxsisis/next-socks5:latest
     container_name: next-socks5
     restart: unless-stopped
     network_mode: host
@@ -177,11 +183,11 @@ release version (e.g. `0.1.0`) and `latest`. The container always runs headless.
 ### Option 3 — Prebuilt binaries
 
 Download a static musl build from the
-[Releases](https://github.com/ZingerLittleBee/next-socks5/releases) page:
+[Releases](https://github.com/xxsisis/next-socks5/releases) page:
 
 ```bash
 curl -fL -o next-socks5.tar.gz \
-  https://github.com/ZingerLittleBee/next-socks5/releases/latest/download/next-socks5-x86_64-unknown-linux-musl.tar.gz
+  https://github.com/xxsisis/next-socks5/releases/latest/download/next-socks5-x86_64-unknown-linux-musl.tar.gz
 tar xzf next-socks5.tar.gz
 ./next-socks5-x86_64-unknown-linux-musl/next-socks5 serve --no-tui --listen 0.0.0.0:1080
 ```
@@ -193,7 +199,7 @@ tar xzf next-socks5.tar.gz
 Requires a recent stable Rust toolchain.
 
 ```bash
-git clone https://github.com/ZingerLittleBee/next-socks5
+git clone https://github.com/xxsisis/next-socks5
 cd next-socks5
 cargo build --release
 ./target/release/next-socks5 serve            # TUI dashboard
@@ -206,7 +212,7 @@ cargo build --release --no-default-features
 Or install straight from git:
 
 ```bash
-cargo install --git https://github.com/ZingerLittleBee/next-socks5
+cargo install --git https://github.com/xxsisis/next-socks5
 ```
 
 ## Configuration
