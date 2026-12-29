@@ -37,7 +37,8 @@ case "$magic" in
       die '保存原程序失败。'
     fi
     ;;
-  23212f73)
+  # Recognize a shell wrapper by its shebang, then check our marker.
+  2321*)
     [ "$(sed -n '2p' "$launcher")" = '# next-socks5 interactive launcher' ] ||
       die "现有的 $launcher 是另一个脚本，已保留。"
     [ -x "$binary" ] || die "找不到原程序 $binary。"
