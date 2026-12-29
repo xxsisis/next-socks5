@@ -16,7 +16,7 @@ set -eu
 
 # --- Constants ----------------------------------------------------------------
 REPO="xxsisis/next-socks5"
-IMAGE="ghcr.io/zingerlittlebee/next-socks5"
+IMAGE="ghcr.io/xxsisis/next-socks5"
 BIN_NAME="next-socks5"
 
 # --- Defaults -----------------------------------------------------------------
