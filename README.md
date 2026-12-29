@@ -13,7 +13,7 @@ A lightweight, scalable **SOCKS5 server** written in Rust (RFC 1928 + RFC 1929),
 with a live terminal dashboard and a headless mode for containers. The protocol
 is hand-written; the dependency footprint is kept deliberately small.
 
-This repository is a fork of [ZingerLittleBee/next-socks5](https://github.com/ZingerLittleBee/next-socks5).
+This repository is a fork of [xxsisis/next-socks5](https://github.com/xxsisis/next-socks5).
 
 ![next-socks5 dashboard](snapshot.gif)
 
