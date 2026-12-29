@@ -13,7 +13,7 @@
 实时终端仪表盘,并提供适合容器的无界面(headless)模式。协议为手写实现,依赖
 刻意保持精简。
 
-本仓库派生自 [ZingerLittleBee/next-socks5](https://github.com/ZingerLittleBee/next-socks5)。
+本仓库派生自 [xxsisis/next-socks5](https://github.com/xxsisis/next-socks5)。
 
 ![next-socks5 仪表盘](snapshot.gif)
 
