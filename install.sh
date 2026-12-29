@@ -448,6 +448,19 @@ case "$METHOD" in
   docker) install_docker ;;
 esac
 
+# Add the interactive launcher after the default native service is installed.
+# A menu download failure must not prevent normal use of the installed service.
+if [ "$METHOD" = "binary" ] && [ "$BIN_DIR" = "/usr/local/bin" ] && [ "$STARTED" = "yes" ]; then
+  menu_installer="$_TMP/install-menu.sh"
+  menu_url="https://raw.githubusercontent.com/${REPO}/refs/heads/main/install-menu.sh"
+  if curl -fsSL --retry 2 --connect-timeout 10 --max-time 30 "$menu_url" -o "$menu_installer" &&
+     $SUDO sh "$menu_installer"; then
+    log "management menu available: next-socks5"
+  else
+    warn "service installed, but the management menu could not be added"
+  fi
+fi
+
 # --- Summary ------------------------------------------------------------------
 host_display="$LISTEN_ADDR"
 case "$LISTEN_ADDR" in

@@ -316,13 +316,72 @@ change_config() (
   say "原配置备份：$backup/config.toml"
 )
 
+# Color is optional. Keep the menu readable on basic terminals.
+accent='' muted='' good='' warn_color='' bad='' reset=''
+if [ -t 1 ] && [ -n "${TERM:-}" ] && [ "$TERM" != dumb ] && [ -z "${NO_COLOR:-}" ]; then
+  accent=$(printf '\033[36m')
+  muted=$(printf '\033[2m')
+  good=$(printf '\033[32m')
+  warn_color=$(printf '\033[33m')
+  bad=$(printf '\033[31m')
+  reset=$(printf '\033[0m')
+fi
+
+menu_section() {
+  printf '%s--- %s --------------------%s\n' "$muted" "$1" "$reset"
+}
+menu_item() {
+  printf '  %s%2s.%s %s\n' "$accent" "$1" "$reset" "$2"
+}
+menu_status() {
+  label='未配置服务'
+  shade=$warn_color
+  case "$manager" in
+    systemd)
+      state=$(systemctl is-active "$unit" 2>/dev/null || :)
+      case "$state" in
+        active)       label='运行中'; shade=$good ;;
+        inactive)     label='已停止' ;;
+        activating)   label='启动中' ;;
+        deactivating) label='停止中' ;;
+        failed)       label='运行失败'; shade=$bad ;;
+        *)            label='状态未知' ;;
+      esac
+      ;;
+    openrc)
+      if active; then
+        label='运行中'; shade=$good
+      else
+        label='未运行'
+      fi
+      ;;
+  esac
+  printf '  当前状态  %s已安装%s  ·  %s%s%s\n' "$good" "$reset" "$shade" "$label" "$reset"
+}
+show_menu() {
+  printf '\n%snext-socks5 管理菜单%s\n' "$accent" "$reset"
+  menu_section '查看'
+  menu_item 1 '查看服务状态'
+  menu_item 2 '查看连接配置（含密码）'
+  menu_section '服务控制'
+  menu_item 3 '启动服务'
+  menu_item 4 '停止服务'
+  menu_item 5 '重启服务'
+  menu_section '配置与维护'
+  menu_item 6 '修改监听端口'
+  menu_item 7 '修改用户名和密码'
+  menu_item 8 '查看最近日志'
+  menu_item 9 '编辑完整配置'
+  menu_item 10 '设置开机启动'
+  printf '%s--------------------------------%s\n' "$muted" "$reset"
+  menu_item 0 '退出'
+  printf '\n'
+  menu_status
+  printf '\n请输入编号 [0–10]：'
+}
+
 while :; do
-  printf '\n%s\n' '========== next-socks5 管理菜单 ==========' \
-    '1. 查看服务状态' '2. 查看连接配置（含密码）' '3. 启动服务' \
-    '4. 停止服务' '5. 重启服务' '6. 修改监听端口' \
-    '7. 修改用户名和密码' '8. 查看最近日志' '9. 编辑完整配置' \
-    '10. 设置开机启动' '0. 退出'
-  printf '请选择：'
+  show_menu
   IFS= read -r choice || exit 0
   case "$choice" in
     1) status ;;
